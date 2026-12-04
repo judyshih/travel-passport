@@ -40,7 +40,7 @@ header{padding:calc(var(--safe-t) + 10px) 18px 10px;color:var(--gold2);display:f
 header h1{font:600 clamp(19px,5.6vw,24px)/1.15 "Cormorant Garamond",serif;letter-spacing:.04em;margin:0;flex:1}
 header small{display:block;font:500 12px "Barlow Condensed",sans-serif;color:#9db8aa;letter-spacing:.12em}
 .icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid #2d5443;background:#1d4334;color:var(--gold2);display:grid;place-items:center}
-main{overflow:hidden;position:relative}.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}.mtabs button{min-height:44px;border-radius:12px;border:1px solid rgba(232,207,138,.4);background:rgba(0,0,0,.28);color:var(--gold2);font-weight:600;font-size:15px}.mtabs button.on{background:var(--gold2);color:#16382b;border-color:var(--gold2)}
+main{overflow:hidden;position:relative}.selbar[hidden]{display:none!important}.photos.selmode img{opacity:.5;outline:2px dashed rgba(0,0,0,.25);outline-offset:-2px}.photos.selmode img.sel{opacity:1;outline:4px solid #c0392b;outline-offset:-4px;filter:saturate(.6)}.selbar{display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px 10px;border-radius:12px;background:#fff3f0;border:1px solid #f0c9c0}.selbar span{flex:1;font-size:14px;color:#8a2d1f}.selbar .btn{width:auto;margin:0;padding:0 14px;min-height:40px}.selbar .btn[disabled]{opacity:.45}.vdel{background:#c0392b!important;color:#fff!important}.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}.mtabs button{min-height:44px;border-radius:12px;border:1px solid rgba(232,207,138,.4);background:rgba(0,0,0,.28);color:var(--gold2);font-weight:600;font-size:15px}.mtabs button.on{background:var(--gold2);color:#16382b;border-color:var(--gold2)}
 .scrwrap{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:2.15/1;background:radial-gradient(120% 90% at 50% 40%,#25325a 0%,#141c36 70%,#0e1428 100%);order:3;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:pointer}
 .scrwrap canvas{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
 .scrwrap.fs{position:fixed;left:0;top:0;right:0;height:var(--apph,100%);aspect-ratio:auto;z-index:26;border-radius:0;touch-action:none;cursor:crosshair}
@@ -418,7 +418,7 @@ iPhone 從 Safari 選照片時，有時會把定位資訊拿掉。若匯入後�
 <svg class="echip" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="1" width="38" height="24" rx="2"/><circle cx="20" cy="13" r="6"/><path d="M1 9h13M26 9h13M1 17h13M26 17h13"/></svg></div></div></div></div>
 <div id="stamper"><svg viewBox="0 0 100 160" aria-hidden="true"><defs><linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#5a3415"/><stop offset=".45" stop-color="#a8692f"/><stop offset="1" stop-color="#4a2a10"/></linearGradient><linearGradient id="mt" x1="0" x2="1"><stop offset="0" stop-color="#6b7176"/><stop offset=".5" stop-color="#d9dde0"/><stop offset="1" stop-color="#5d6367"/></linearGradient></defs><ellipse cx="50" cy="22" rx="21" ry="19" fill="url(#wd)"/><rect x="41" y="36" width="18" height="46" rx="5" fill="url(#wd)"/><rect x="14" y="80" width="72" height="14" rx="3" fill="url(#mt)"/><rect x="8" y="93" width="84" height="46" rx="4" fill="url(#wd)"/><rect x="8" y="139" width="84" height="13" rx="2" fill="#2a2a2a"/><rect id="rubber" x="8" y="150" width="84" height="8" rx="2" fill="#b42335"/></svg></div>
 <div class="cer-cap" id="cerCap"><p id="cerT"></p><button class="btn" id="cerOk">收進護照</button></div></div>
-<div id="viewer"><div class="vbar"><span id="vCnt"></span><span style="display:flex;gap:8px"><button class="vedit" id="vEdit">修改地點</button><button class="icon-btn" id="vClose" aria-label="關閉">✕</button></span></div>
+<div id="viewer"><div class="vbar"><span id="vCnt"></span><span style="display:flex;gap:8px"><button class="vedit" id="vEdit">修改地點</button><button class="vedit vdel" id="vDel">🗑 刪除</button><button class="icon-btn" id="vClose" aria-label="關閉">✕</button></span></div>
 <img id="vImg" alt=""><div class="vdate" id="vDate"></div>
 <button class="vnav" id="vPrev" aria-label="上一張">‹</button><button class="vnav" id="vNext" aria-label="下一張">›</button></div>
 <div class="toast" id="toast"></div>
@@ -430,7 +430,7 @@ function fixAppHeight(){const h=window.innerHeight,ios=/iPhone|iPad|iPod/.test(n
  const land=window.innerWidth>window.innerHeight,sh=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height),gap=ios&&sa&&sh>h&&sh-h<160?sh-h:0;
  const r=document.documentElement.style;r.setProperty('--apph',h+'px');r.setProperty('--gap','0px');
  if(gap)r.setProperty('--navpad',`max(4px, calc(env(safe-area-inset-bottom) - ${gap}px))`);else if(ios&&sa&&h>=sh-2)r.setProperty('--navpad','calc(max(env(safe-area-inset-top), env(safe-area-inset-bottom)) + 6px)');else r.removeProperty('--navpad');
- const vi=document.getElementById('verInfo');if(vi)vi.textContent=`版本 45 · 畫面 ${h}/${sh}${ios&&sa?' · 主畫面模式':''}`}
+ const vi=document.getElementById('verInfo');if(vi)vi.textContent=`版本 46 · 畫面 ${h}/${sh}${ios&&sa?' · 主畫面模式':''}`}
 fixAppHeight();addEventListener('resize',fixAppHeight);addEventListener('orientationchange',()=>setTimeout(fixAppHeight,300));
 
 {
@@ -709,7 +709,7 @@ document.addEventListener('keydown',e=>{if(!$('#v-pass').classList.contains('on'
 function openTrip(key,back){const t=trips().find(x=>x.key===key);if(!t)return;$('#sheetBody').onclick=null;
  const ph=t.photos.filter(p=>p.th);
  sheet(`<div style="display:flex;gap:12px;align-items:center"><div style="width:84px;flex:none">${stampSVG(t,uid++)}</div><div><h3>${esc(tname(t))}</h3><div class="sub">${t.domestic?esc(cname(t.cc))+' · ':''}${tdate(t)}${!t.domestic&&t.cities.length?' · '+esc(t.cities.join('、')):''}</div></div></div>
- ${ph.length?`<div class="sub" style="margin:10px 0 0">照片 ${ph.length} 張 · 點照片可放大，也可以修改單張照片的地點</div><button class="btn alt" id="addPh">＋ 加入照片到這枚章</button><div class="photos">${ph.map((p,i)=>`<img src="${esc(safeImg(p.th))}" alt="" loading="lazy" decoding="async" data-i="${i}">`).join('')}</div>`:'<div class="sub">這枚章還沒有照片。</div><button class="btn alt" id="addPh">＋ 加入照片到這枚章</button>'}
+ ${ph.length?`<div class="sub" style="margin:10px 0 0">照片 ${ph.length} 張 · 點照片可放大，也可以修改或刪除單張照片</div><div class="row" style="gap:8px"><button class="btn alt" id="addPh">＋ 加入照片</button><button class="btn alt" id="selPh">🗑 選取要刪除的照片</button></div><div class="selbar" id="selBar" hidden><span id="selN">點照片勾選要刪除的</span><button class="btn alt" id="selCancel">取消</button><button class="btn danger" id="selDel" disabled>刪除</button></div><div class="photos">${ph.map((p,i)=>`<img src="${esc(safeImg(p.th))}" alt="" loading="lazy" decoding="async" data-i="${i}">`).join('')}</div>`:'<div class="sub">這枚章還沒有照片。</div><button class="btn alt" id="addPh">＋ 加入照片到這枚章</button>'}
  ${t.journey&&t.journey.route.length>1?`<div class="route"><span>這趟旅程</span>${routeText(t)}</div>`:''}
  ${t.journey?`<div class="row" style="gap:8px">${t.journey.route.length>1||t.journey.homePts?`<button class="btn alt" id="showRoute">✈︎ 在地圖看路線</button>`:''}<button class="btn alt" id="trToggle">${t.transit?'改成一般入境章':'標記為過境／轉機'}</button></div><button class="btn alt" id="addStop">＋ 補上沒拍照的轉機點</button>`:''}
  <label for="city">城市（可修改）</label><input id="city" value="${esc(t.cities.join('、'))}" placeholder="e.g. Kyoto, Osaka">
@@ -720,7 +720,12 @@ function openTrip(key,back){const t=trips().find(x=>x.key===key);if(!t)return;$(
  const tb=$('#trToggle');if(tb)tb.onclick=async()=>{const v=!t.transit;SETTINGS.transit=SETTINGS.transit||{};if(v===t.autoTransit)delete SETTINGS.transit[key];else SETTINGS.transit[key]=v;await save();renderAll();openTrip(key);toast(v?`${cname(t.cc)}標記為過境，不算進去過的國家`:`${cname(t.cc)}改成一般入境章`)};
  const as=$('#addStop');if(as)as.onclick=()=>addStop(t.journey,key);
  const sr=$('#showRoute');if(sr)sr.onclick=()=>{FOCUS_J=t.jid;closeSheet();go('map')};
- $$('#sheetBody .photos img').forEach(im=>im.onclick=()=>viewer(ph,+im.dataset.i,key));
+ let SEL=null;const selUpd=()=>{const n=SEL.size;$('#selN').textContent=n?`已選 ${n} 張`:'點照片勾選要刪除的';const b=$('#selDel');b.disabled=!n;b.textContent=n?`刪除 ${n} 張`:'刪除';b.dataset.armed=''};
+ $$('#sheetBody .photos img').forEach(im=>im.onclick=()=>{if(SEL){const id=ph[+im.dataset.i].id;if(SEL.has(id))SEL.delete(id);else SEL.add(id);im.classList.toggle('sel',SEL.has(id));selUpd();return}viewer(ph,+im.dataset.i,key)});
+ const sp=$('#selPh');if(sp){sp.onclick=()=>{SEL=new Set();$('#selBar').hidden=false;$('#sheetBody .photos').classList.add('selmode');selUpd()};
+  $('#selCancel').onclick=()=>{SEL=null;$('#selBar').hidden=true;$('#sheetBody .photos').classList.remove('selmode');$$('#sheetBody .photos img.sel').forEach(x=>x.classList.remove('sel'))};
+  $('#selDel').onclick=async e=>{if(!SEL||!SEL.size)return;const b=e.currentTarget;if(!b.dataset.armed){b.dataset.armed='1';b.textContent=`再按一次確認刪除 ${SEL.size} 張`;return}
+   const rest=t.photos.filter(p=>!SEL.has(p.id));await removePhotos(new Set(SEL),rest.length?key:null)}}
  $('#saveTrip').onclick=async()=>{NOTES[key]=$('#diary').value;const cs=$('#city').value.split(/[、,，]/).map(s=>s.trim()).filter(Boolean);
   if(cs.join()!==t.cities.join()){const old=t.cities;if(cs.length===old.length){const m={};old.forEach((c,i)=>m[c]=cs[i]);t.photos.forEach(p=>{if(p.city in m)p.city=m[p.city]})}else t.photos.forEach(p=>{if(!cs.includes(p.city)&&(p.lat==null||!p.city))p.city=cs[0]||''})}await save();closeSheet();renderAll();toast('已儲存')};
  let armed=false;$('#delTrip').onclick=async e=>{if(!armed){armed=true;e.target.textContent='再按一次確認刪除';return}
@@ -729,6 +734,9 @@ function viewer(list,i,key){const v=$('#viewer'),img=$('#vImg'),cnt=$('#vCnt');l
  const show=()=>{i=(i+list.length)%list.length;img.src=list[i].th;cnt.textContent=(i+1)+' / '+list.length;$('#vDate').textContent=zdate(list[i].t)+(list[i].city?' · '+list[i].city:'')};
  show();v.classList.add('on');
  $('#vEdit').onclick=()=>{v.classList.remove('on');editPhoto(list[i],key)};
+ const vd=$('#vDel');vd.textContent='🗑 刪除';let varm=false;vd.onclick=async()=>{if(!varm){varm=true;vd.textContent='再按一次刪除';setTimeout(()=>{varm=false;vd.textContent='🗑 刪除'},3000);return}
+  varm=false;vd.textContent='🗑 刪除';const p=list[i];list=list.filter(x=>x!==p);const left=list.length;if(!left)v.classList.remove('on');
+  await removePhotos(new Set([p.id]),key);if(left){i=Math.min(i,left-1);show();v.classList.add('on')}};
  $('#vPrev').onclick=()=>{i--;show()};$('#vNext').onclick=()=>{i++;show()};$('#vClose').onclick=()=>v.classList.remove('on');
  v.ontouchstart=e=>{x0=e.touches[0].clientX};v.ontouchend=e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){i+=dx<0?1:-1;show()}};
  document.onkeydown=e=>{if(!v.classList.contains('on'))return;if(e.key==='ArrowLeft'){i--;show()}else if(e.key==='ArrowRight'){i++;show()}else if(e.key==='Escape')v.classList.remove('on')}}
@@ -980,7 +988,7 @@ $('#gtk').onchange=async e=>{const files=[...e.target.files];e.target.value='';i
  try{const ents=[];for(const f of files){if(/\.zip$/i.test(f.name)||f.type==='application/zip'){try{ents.push(...await zipEntries(f))}catch(err){toast(`${f.name} 不是可讀的 zip 檔`)}}else ents.push({name:f.webkitRelativePath||f.name,raw:f})}
   const imgs=new Map(),byDir=new Map();for(const en of ents){if(!IMG_RE.test(en.name))continue;imgs.set(en.name.toLowerCase(),en);const d=dirOf(en.name);(byDir.get(d)||byDir.set(d,[]).get(d)).push(en)}
   const jsons=ents.filter(en=>/\.json$/i.test(en.name)&&!/(^|\/)(metadata|print-subscriptions|shared_album_comments|user-generated-memory-titles)[^/]*\.json$/i.test(en.name));
-  const have=new Set(PHOTOS.map(p=>p.id)),haveT=new Set(PHOTOS.map(p=>Math.round(p.t/1000))),recs=[];let nogps=0,dup=0,i=0;
+  const have=new Set([...PHOTOS.map(p=>p.id),...GONE]),haveT=new Set(PHOTOS.map(p=>Math.round(p.t/1000))),recs=[];let nogps=0,dup=0,i=0;
   for(const j of jsons){i++;if(i%5===1)busy(true,`讀取 Google 相簿 ${i}/${jsons.length}`);let m;try{m=JSON.parse(await (await zipRead(j)).text())}catch(err){continue}
    if(!m||!m.photoTakenTime||!m.title||!IMG_RE.test(String(m.title)))continue;
    const title=String(m.title),t=(+m.photoTakenTime.timestamp||0)*1000;if(!t)continue;const id='gp|'+title+'|'+t;if(have.has(id)){dup++;continue}if(haveT.has(Math.round(t/1000))){dup++;continue}
@@ -998,9 +1006,14 @@ $('#gtk').onchange=async e=>{const files=[...e.target.files];e.target.value='';i
  catch(err){busy(false);toast('讀取失敗：'+(err&&err.message||err))}};
 /* shared by the web file picker and the Android gallery picker */
 let IMPORT_PIN=null;
+/* photos removed on purpose: kept as a list of ids so a later bulk import does not bring them back */
+let GONE=new Set();
+async function removePhotos(ids,backKey){const before=snap(),n=PHOTOS.length,old=backKey&&trips().find(t=>t.key===backKey),keep=old?old.photos.filter(p=>!ids.has(p.id)).map(p=>p.id):[];
+ PHOTOS=PHOTOS.filter(p=>!ids.has(p.id));ids.forEach(id=>GONE.add(id));await DB.set('gone',[...GONE].slice(-8000));await save();newTrips(before);closeSheet();renderAll();toast(`已刪除 ${n-PHOTOS.length} 張照片`);
+ if(keep.length){const t=trips().find(t=>t.photos.some(p=>keep.includes(p.id)));if(t)openTrip(t.key)}}
 async function processImport(recs){if(IMPORT_PIN&&Date.now()-IMPORT_PIN.at<20*60e3)return importIntoStamp(recs,IMPORT_PIN);IMPORT_PIN=null;
  const before=snap();const seen=new Set(PHOTOS.map(p=>p.id));const added=[],noGps=[];
- for(const r of recs){if(seen.has(r.id))continue;seen.add(r.id);const p={id:r.id,t:r.t,lat:r.lat??null,lon:r.lon??null,cc:null,city:'',th:r.th||''};if(p.lat!=null)added.push(p);else noGps.push(p)}
+ let skipped=0;for(const r of recs){if(seen.has(r.id))continue;if(GONE.has(r.id)){skipped++;continue}seen.add(r.id);const p={id:r.id,t:r.t,lat:r.lat??null,lon:r.lon??null,cc:null,city:'',th:r.th||''};if(p.lat!=null)added.push(p);else noGps.push(p)}if(skipped)setTimeout(()=>toast(`有 ${skipped} 張是你刪除過的照片，沒有再加回來`),3200);
  for(let i=0;i<added.length;i++){const p=added[i];busy(true,`辨識地點 ${i+1}/${added.length}`);p.cc=countryAt(p.lat,p.lon);
   const g=await geocode(p.lat,p.lon);if(g.cc)p.cc=g.cc.toUpperCase();p.city=g.city||''}
  busy(false);PHOTOS.push(...added.filter(p=>p.cc));await save();
@@ -1046,7 +1059,7 @@ function editPhoto(p,backKey){
   const dv=$('#edate').value;if(dv){const d=new Date(dv+'T'+(p.nodate?'12:00':hm(p.t)));if(!isNaN(d)){p.t=d.getTime();p.nodate=false}}
   afterChange(before,backKey)};
  let armed=false;$('#edel').onclick=async e=>{if(!armed){armed=true;e.target.textContent='再按一次確認移除';return}
-  PHOTOS=PHOTOS.filter(x=>x!==p);await save();closeSheet();renderAll();toast('已移除這張照片');if(backKey&&trips().some(t=>t.key===backKey))openTrip(backKey)}}
+  await removePhotos(new Set([p.id]),backKey)}}
 function editTrip(t){const manual=t.photos.every(p=>!p.th);
  sheet(`<h3>修改這枚入境章</h3><div class="sub">會套用到這趟旅程的全部 ${t.photos.length} 筆紀錄。只想改其中一張照片，請點照片後按「修改地點」。</div>
  <label for="etq">國家／地區</label>${picker('et',t.cc)}
@@ -1346,7 +1359,7 @@ async function migrateCities(){if(SETTINGS.cl3||!navigator.onLine)return;
 function renderAll(){renderPass();renderStats();if($('#v-map').classList.contains('on'))renderMap()}
 let rw=innerWidth;addEventListener('resize',()=>{if(!WIDEQ.matches&&(innerWidth>=700)!==(rw>=700))renderPass();rw=innerWidth});
 /* ---------- boot ---------- */
-(async()=>{await DB.open();PHOTOS=((await DB.get('photos'))||[]).map(cleanPhoto).filter(Boolean);NOTES=cleanNotes(await DB.get('notes'));SETTINGS=cleanSettings(await DB.get('settings'));
+(async()=>{await DB.open();PHOTOS=((await DB.get('photos'))||[]).map(cleanPhoto).filter(Boolean);GONE=new Set(((await DB.get('gone'))||[]).filter(x=>typeof x==='string').slice(-8000));NOTES=cleanNotes(await DB.get('notes'));SETTINGS=cleanSettings(await DB.get('settings'));
  {const byId=new Map(PHOTOS.map(p=>[p.id,p]));let ch=false;for(const p of [...PHOTOS]){if(!p.th&&/^m\d+e$/.test(p.id)){const base=byId.get(p.id.slice(0,-1));if(base&&base.cc===p.cc){base.tend=Math.max(base.tend||0,p.t);PHOTOS=PHOTOS.filter(x=>x!==p);ch=true}}}if(ch)save()}
  applyBg();$('#title').textContent=SETTINGS.name||'我的旅行護照';$('#nameIn').value=SETTINGS.name||'';renderPass();
  try{GEO=await (await fetch('countries.json')).json();prep()}catch(e){toast('地圖資料載入失敗')}
@@ -1362,7 +1375,7 @@ const CAPX=window.Capacitor,NATIVE=!!(CAPX&&CAPX.isNativePlatform&&CAPX.isNative
 const NP=(m,o)=>CAPX.nativePromise('PhotoLocation',m,o||{});
 function pickPhotos(pin){IMPORT_PIN=pin?{...pin,at:Date.now()}:null;if(NATIVE)return nativePicker();$('#file').click()}
 /* "add photos" from inside a stamp: every chosen photo goes into that stamp, wherever and whenever it was taken */
-async function importIntoStamp(recs,pin){IMPORT_PIN=null;const byId=new Map(PHOTOS.map(p=>[p.id,p]));let n=0,moved=0;
+async function importIntoStamp(recs,pin){IMPORT_PIN=null;if(recs.some(r=>GONE.has(r.id))){recs.forEach(r=>GONE.delete(r.id));DB.set('gone',[...GONE])}const byId=new Map(PHOTOS.map(p=>[p.id,p]));let n=0,moved=0;
  for(let i=0;i<recs.length;i++){const r=recs[i],old=byId.get(r.id);
   if(old){old.pin=pin.key;old.cc=pin.cc;if(pin.place)old.pinPlace=pin.place;moved++;continue}
   const p={id:r.id,t:r.t,lat:r.lat??null,lon:r.lon??null,cc:pin.cc,city:'',th:r.th||'',pin:pin.key};if(pin.place)p.pinPlace=pin.place;
